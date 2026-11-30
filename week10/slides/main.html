@@ -489,6 +489,7 @@ margin: 0 0.8em 0.2em -1em;  vertical-align: middle;
 div.csl-bib-body { }
 div.csl-entry {
 clear: both;
+margin-bottom: 0em;
 }
 .hanging-indent div.csl-entry {
 margin-left:2em;
@@ -1034,14 +1035,38 @@ Zach Dickson
 <li>Understand the potential outcomes framework.</li>
 <li>Explore the fundamental problem of causal inference.</li>
 <li>Discuss tools for addressing causation in observational and experimental research.</li>
+<li>Draw a causal argument as a DAG: what is adjusted for, and what is assumed away.</li>
 </ul></li>
 <li><strong>Readings</strong>:
 <ul>
-<li>Angrist &amp; Pischke (2009): <em>Mostly Harmless Econometrics</em>.</li>
-<li>Hernán (2018): <em>The C-Word</em>.</li>
-<li>Abdelgadir &amp; Fouka (2020): <em>French Headscarf Ban</em></li>
+<li><span class="citation" data-cites="angrist2009mostly">Angrist and Pischke (<a href="#/references" role="doc-biblioref" onclick>2009</a>)</span>: <em>Mostly Harmless Econometrics</em>, Part I.</li>
+<li><span class="citation" data-cites="hernan2018c">Hernán (<a href="#/references" role="doc-biblioref" onclick>2018</a>)</span>: <em>The C-Word</em>.</li>
+<li><span class="citation" data-cites="hainmueller2013who">Hainmueller and Hangartner (<a href="#/references" role="doc-biblioref" onclick>2013</a>)</span>: <em>Who Gets a Swiss Passport?</em></li>
 </ul></li>
 </ul>
+</section>
+
+<section id="today" class="title-slide slide level1 center">
+<h1>Today</h1>
+<ol type="1">
+<li><strong>Recap</strong>: potential outcomes and identification strategies</li>
+<li><strong>Drawing the DAG</strong>: who gets a Swiss passport? (~30 min)</li>
+<li><strong>Class test</strong>: practice paper 3 (30 min)</li>
+<li><strong>If time</strong>: formulating causal questions</li>
+</ol>
+<aside class="notes">
+<p>Items 2 and 3 take priority. Keep the recap brisk; activity 4 only if time allows.</p>
+<style type="text/css">
+span.MJX_Assistive_MathML {
+position:absolute!important;
+clip: rect(1px, 1px, 1px, 1px);
+padding: 1px 0 0 0!important;
+border: 0!important;
+height: 1px!important;
+width: 1px!important;
+overflow: hidden!important;
+display:block!important;
+}</style></aside>
 </section>
 
 <section id="what-is-causal-inference" class="title-slide slide level1 center">
@@ -1143,6 +1168,10 @@ Zach Dickson
 <ul>
 <li>Effects of a training program on employment outcomes.</li>
 </ul></li>
+<li><strong>This week’s reading</strong>:
+<ul>
+<li>Hainmueller &amp; Hangartner combine regression (with fixed effects) and matching, then ask how strong a <em>hidden</em> confounder would have to be to overturn the result.</li>
+</ul></li>
 </ul>
 </section>
 
@@ -1194,40 +1223,6 @@ Zach Dickson
 </ul>
 </section>
 
-<section id="case-study-french-headscarf-ban" class="title-slide slide level1 center">
-<h1>Case Study: French Headscarf Ban</h1>
-<ul>
-<li><strong>Research Question</strong>:
-<ul>
-<li>How did the 2004 French headscarf ban affect Muslim women’s socioeconomic outcomes?</li>
-</ul></li>
-<li><strong>Methodology</strong>:
-<ul>
-<li>Difference-in-Differences:
-<ul>
-<li>Compare Muslim girls before/after the ban.</li>
-<li>Use non-Muslim girls as a control group.</li>
-</ul></li>
-</ul></li>
-</ul>
-</section>
-
-<section id="group-activity-1-evaluate-the-french-ban-study" class="title-slide slide level1 center">
-<h1>Group Activity 1: Evaluate the French Ban Study</h1>
-<ul>
-<li><strong>Questions</strong>:
-<ol type="1">
-<li>What are the main threats to causal inference in this study?</li>
-<li>How does the DiD approach address confounding?</li>
-<li>What assumptions must hold for the DiD results to be valid?</li>
-</ol></li>
-<li><strong>Discuss</strong>:
-<ul>
-<li>Strengths and limitations of the identification strategy.</li>
-</ul></li>
-</ul>
-</section>
-
 <section id="the-role-of-assumptions" class="title-slide slide level1 center">
 <h1>The Role of Assumptions</h1>
 <ul>
@@ -1240,6 +1235,7 @@ Zach Dickson
 <li>Clear identification strategies.</li>
 <li>Robust sensitivity analyses.</li>
 </ul></li>
+<li>A <strong>DAG</strong> (directed acyclic graph) is a way of writing those assumptions down, so others can see and dispute them.</li>
 </ul>
 </section>
 
@@ -1255,8 +1251,783 @@ Zach Dickson
 </ul>
 </section>
 
-<section id="group-activity-2-formulating-causal-questions" class="title-slide slide level1 center">
-<h1>Group Activity 2: Formulating Causal Questions</h1>
+<section id="dags-in-one-slide" class="title-slide slide level1 center">
+<h1>DAGs in One Slide</h1>
+<div class="cell" data-fig-width="10" data-fig-height="2.4" data-layout-align="default">
+<div class="cell-output-display">
+<div>
+<p></p><figure class><p></p>
+<div>
+<svg width="960" height="230" viewbox="0.00 0.00 685.00 179.20" xmlns="http://www.w3.org/2000/svg" xlink="http://www.w3.org/1999/xlink" style="; max-width: none; max-height: none; display: block; margin: auto auto auto auto">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 175.2)">
+<title>primer</title>
+<polygon fill="white" stroke="transparent" points="-4,4 -4,-175.2 681,-175.2 681,4 -4,4"></polygon>
+<!-- lab1 -->
+<g id="node1" class="node">
+<title>lab1</title>
+<text text-anchor="middle" x="86.5" y="-147.8" font-family="Palatino" font-size="18.00">Confounder (fork)</text>
+</g>
+<!-- C1 -->
+<g id="node2" class="node">
+<title>C1</title>
+<ellipse fill="none" stroke="black" cx="86.5" cy="-95.6" rx="20" ry="20"></ellipse>
+<text text-anchor="middle" x="86.5" y="-90.2" font-family="Palatino" font-size="18.00">C</text>
+</g>
+<!-- D1 -->
+<g id="node3" class="node">
+<title>D1</title>
+<ellipse fill="none" stroke="black" cx="21.7" cy="-20" rx="20" ry="20"></ellipse>
+<text text-anchor="middle" x="21.7" y="-14.6" font-family="Palatino" font-size="18.00">D</text>
+</g>
+<!-- C1&#45;&gt;D1 -->
+<g id="edge1" class="edge">
+<title>C1-&gt;D1</title>
+<path fill="none" stroke="#404040" d="M73.39,-80.3C63.81,-69.13 50.71,-53.84 40.09,-41.45" />
+<polygon fill="#404040" stroke="#404040" points="42.13,-39.53 34.79,-35.28 37.87,-43.17 42.13,-39.53"></polygon>
+</g>
+<!-- Y1 -->
+<g id="node4" class="node">
+<title>Y1</title>
+<ellipse fill="none" stroke="black" cx="151.3" cy="-20" rx="20" ry="20"></ellipse>
+<text text-anchor="middle" x="151.3" y="-14.6" font-family="Palatino" font-size="18.00">Y</text>
+</g>
+<!-- C1&#45;&gt;Y1 -->
+<g id="edge2" class="edge">
+<title>C1-&gt;Y1</title>
+<path fill="none" stroke="#404040" d="M99.61,-80.3C109.19,-69.13 122.29,-53.84 132.91,-41.45" />
+<polygon fill="#404040" stroke="#404040" points="135.13,-43.17 138.21,-35.28 130.87,-39.53 135.13,-43.17"></polygon>
+</g>
+<!-- D1&#45;&gt;Y1 -->
+<g id="edge3" class="edge">
+<title>D1-&gt;Y1</title>
+<path fill="none" stroke="#404040" d="M41.95,-20C63.73,-20 98.52,-20 123,-20" />
+<polygon fill="#404040" stroke="#404040" points="123.19,-22.8 131.19,-20 123.19,-17.2 123.19,-22.8"></polygon>
+</g>
+<!-- lab2 -->
+<g id="node5" class="node">
+<title>lab2</title>
+<text text-anchor="middle" x="338.5" y="-147.8" font-family="Palatino" font-size="18.00">Mediator (chain)</text>
+</g>
+<!-- D2 -->
+<g id="node6" class="node">
+<title>D2</title>
+<ellipse fill="none" stroke="black" cx="273.7" cy="-20" rx="20" ry="20"></ellipse>
+<text text-anchor="middle" x="273.7" y="-14.6" font-family="Palatino" font-size="18.00">D</text>
+</g>
+<!-- M2 -->
+<g id="node7" class="node">
+<title>M2</title>
+<ellipse fill="none" stroke="black" cx="338.5" cy="-95.6" rx="20" ry="20"></ellipse>
+<text text-anchor="middle" x="338.5" y="-90.2" font-family="Palatino" font-size="18.00">M</text>
+</g>
+<!-- D2&#45;&gt;M2 -->
+<g id="edge4" class="edge">
+<title>D2-&gt;M2</title>
+<path fill="none" stroke="#404040" d="M286.81,-35.3C296.39,-46.47 309.49,-61.76 320.11,-74.15" />
+<polygon fill="#404040" stroke="#404040" points="318.07,-76.07 325.41,-80.32 322.33,-72.43 318.07,-76.07"></polygon>
+</g>
+<!-- Y2 -->
+<g id="node8" class="node">
+<title>Y2</title>
+<ellipse fill="none" stroke="black" cx="403.3" cy="-20" rx="20" ry="20"></ellipse>
+<text text-anchor="middle" x="403.3" y="-14.6" font-family="Palatino" font-size="18.00">Y</text>
+</g>
+<!-- D2&#45;&gt;Y2 -->
+<g id="edge6" class="edge">
+<title>D2-&gt;Y2</title>
+<path fill="none" stroke="#404040" d="M293.95,-20C315.73,-20 350.52,-20 375,-20" />
+<polygon fill="#404040" stroke="#404040" points="375.19,-22.8 383.19,-20 375.19,-17.2 375.19,-22.8"></polygon>
+</g>
+<!-- M2&#45;&gt;Y2 -->
+<g id="edge5" class="edge">
+<title>M2-&gt;Y2</title>
+<path fill="none" stroke="#404040" d="M351.61,-80.3C361.19,-69.13 374.29,-53.84 384.91,-41.45" />
+<polygon fill="#404040" stroke="#404040" points="387.13,-43.17 390.21,-35.28 382.87,-39.53 387.13,-43.17"></polygon>
+</g>
+<!-- lab3 -->
+<g id="node9" class="node">
+<title>lab3</title>
+<text text-anchor="middle" x="590.5" y="-147.8" font-family="Palatino" font-size="18.00">Collider</text>
+</g>
+<!-- D3 -->
+<g id="node10" class="node">
+<title>D3</title>
+<ellipse fill="none" stroke="black" cx="525.7" cy="-20" rx="20" ry="20"></ellipse>
+<text text-anchor="middle" x="525.7" y="-14.6" font-family="Palatino" font-size="18.00">D</text>
+</g>
+<!-- S3 -->
+<g id="node11" class="node">
+<title>S3</title>
+<ellipse fill="none" stroke="black" cx="565.3" cy="-95.6" rx="20" ry="20"></ellipse>
+<text text-anchor="middle" x="565.3" y="-90.2" font-family="Palatino" font-size="18.00">S</text>
+</g>
+<!-- D3&#45;&gt;S3 -->
+<g id="edge7" class="edge">
+<title>D3-&gt;S3</title>
+<path fill="none" stroke="#404040" d="M535.08,-37.92C540.21,-47.71 546.65,-59.99 552.26,-70.7" />
+<polygon fill="#404040" stroke="#404040" points="549.79,-72.03 555.98,-77.81 554.75,-69.43 549.79,-72.03"></polygon>
+</g>
+<!-- Y3 -->
+<g id="node13" class="node">
+<title>Y3</title>
+<ellipse fill="none" stroke="black" cx="655.3" cy="-20" rx="20" ry="20"></ellipse>
+<text text-anchor="middle" x="655.3" y="-14.6" font-family="Palatino" font-size="18.00">Y</text>
+</g>
+<!-- D3&#45;&gt;Y3 -->
+<g id="edge10" class="edge">
+<title>D3-&gt;Y3</title>
+<path fill="none" stroke="#404040" d="M545.95,-20C567.73,-20 602.52,-20 627,-20" />
+<polygon fill="#404040" stroke="#404040" points="627.19,-22.8 635.19,-20 627.19,-17.2 627.19,-22.8"></polygon>
+</g>
+<!-- U3 -->
+<g id="node12" class="node">
+<title>U3</title>
+<ellipse fill="none" stroke="black" cx="655.3" cy="-95.6" rx="20" ry="20"></ellipse>
+<text text-anchor="middle" x="655.3" y="-90.2" font-family="Palatino" font-size="18.00">U</text>
+</g>
+<!-- U3&#45;&gt;S3 -->
+<g id="edge8" class="edge">
+<title>U3-&gt;S3</title>
+<path fill="none" stroke="#404040" d="M634.88,-95.6C622.59,-95.6 606.79,-95.6 593.34,-95.6" />
+<polygon fill="#404040" stroke="#404040" points="593.33,-92.8 585.33,-95.6 593.33,-98.4 593.33,-92.8"></polygon>
+</g>
+<!-- U3&#45;&gt;Y3 -->
+<g id="edge9" class="edge">
+<title>U3-&gt;Y3</title>
+<path fill="none" stroke="#404040" d="M655.3,-75.34C655.3,-66.97 655.3,-57.12 655.3,-48.07" />
+<polygon fill="#404040" stroke="#404040" points="658.1,-48.05 655.3,-40.05 652.5,-48.05 658.1,-48.05"></polygon>
+</g>
+</g>
+</svg>
+</div>
+<p></p></figure><p></p>
+</div>
+</div>
+</div>
+<ul>
+<li><strong>Arrows</strong> are causal claims; a <strong>missing</strong> arrow is a stronger claim than a drawn one</li>
+<li><strong>Confounder</strong>: adjust for it to block the back-door path D ← C → Y</li>
+<li><strong>Mediator</strong>: adjusting for it removes part of the effect. Fine if you <em>want</em> only the direct effect</li>
+<li><strong>Collider</strong>: adjusting for it (or selecting on it) <em>opens</em> a spurious path D → S ← U → Y</li>
+<li>On the following slides: <strong>box</strong> = adjusted for, <strong>dashed</strong> = unobserved</li>
+</ul>
+<aside class="notes">
+<p>Students may or may not have seen DAGs in the lecture; this is a two-minute primer, enough to do the activity. The collider example is the one most people find counter-intuitive: conditioning on a common effect creates an association between its causes.</p>
+<style type="text/css">
+span.MJX_Assistive_MathML {
+position:absolute!important;
+clip: rect(1px, 1px, 1px, 1px);
+padding: 1px 0 0 0!important;
+border: 0!important;
+height: 1px!important;
+width: 1px!important;
+overflow: hidden!important;
+display:block!important;
+}</style></aside>
+</section>
+
+<section id="case-study-who-gets-a-swiss-passport" class="title-slide slide level1 center">
+<h1>Case Study: Who Gets a Swiss Passport?</h1>
+<ul>
+<li><strong>Setting</strong>: until 2003, some Swiss municipalities decided citizenship applications by <strong>secret-ballot referendum</strong>
+<ul>
+<li>Before each vote, citizens received an official <strong>leaflet</strong> describing each applicant: origin, age, education, job, language skills, integration assessment, years in Switzerland</li>
+</ul></li>
+<li><strong>Data</strong>: 2,429 referendums in 44 municipalities, 1970–2003, collected from municipal archives</li>
+<li><strong>Design</strong>: regress the % voting “No” on everything in the leaflet, with municipality and decade fixed effects; then matching and a sensitivity analysis</li>
+<li><strong>Headline result</strong>: applicants from (the former) Yugoslavia and Turkey get about <strong>13–15 percentage points</strong> more “No” votes than observably similar applicants from richer northern and western European countries
+<ul>
+<li>roughly 40% above the average “No” share (36.7%); rejection probability up about 0.3 (average 0.24)</li>
+</ul></li>
+<li>Language skills and assessed integration barely matter once origin and credentials are accounted for</li>
+</ul>
+<aside class="notes">
+<p>Numbers from Table 3, Model 1 (p. 171): Yugoslavia +14.59 pp (SE 1.00), Turkey +13.26 pp (SE 1.23); Model 2 (linear probability model for rejection): +0.30 and +0.29. Language dummies jointly insignificant (p = 0.23). Mechanisms, if asked: interactions with credentials (statistical discrimination) and with municipal anti-immigrant vote share (taste-based); the authors’ rough split is ~40% statistical, ~60% taste-based.</p>
+<style type="text/css">
+span.MJX_Assistive_MathML {
+position:absolute!important;
+clip: rect(1px, 1px, 1px, 1px);
+padding: 1px 0 0 0!important;
+border: 0!important;
+height: 1px!important;
+width: 1px!important;
+overflow: hidden!important;
+display:block!important;
+}</style></aside>
+</section>
+
+<section id="your-turn-draw-the-dag-first" class="title-slide slide level1 center">
+<h1>Your Turn: Draw the DAG First</h1>
+<p>In pairs, before I show mine (<strong>6 minutes</strong>):</p>
+<ol type="1">
+<li>What is the <strong>treatment</strong> <span class="math inline">\(D\)</span>? Be precise. What, exactly, could be “changed”?</li>
+<li>What is the <strong>outcome</strong> <span class="math inline">\(Y\)</span>?</li>
+<li>What do the authors <strong>adjust for</strong>? Draw those variables and their arrows</li>
+<li>What are they <strong>worried about but cannot measure</strong>? Draw it dashed</li>
+<li>Which arrow, if it existed, would most damage the paper?</li>
+</ol>
+<p><br></p>
+<blockquote>
+<p>Hint: think about <em>what voters knew</em> when they cast their ballot.</p>
+</blockquote>
+<aside class="notes">
+<p>Let them struggle with question 1. In the DAG, D is the applicant’s origin: it comes first in time and shapes education, job and language, which is why those are drawn as mediators. The paper’s thought experiment isolates the direct arrow D -&gt; Y: “the ‘treatment’ therefore consists of manipulating the reported origin that voters observe” (p. 175), i.e. change the origin printed on the leaflet while holding the rest of the leaflet fixed. That links back to Hernán and to last week’s manipulability test: we cannot intervene on someone’s country of birth, but we can imagine changing what the leaflet says. The paper contains no DAG. What follows is my reconstruction of its argument, not the authors’ figure. Students’ versions can legitimately differ.</p>
+<style type="text/css">
+span.MJX_Assistive_MathML {
+position:absolute!important;
+clip: rect(1px, 1px, 1px, 1px);
+padding: 1px 0 0 0!important;
+border: 0!important;
+height: 1px!important;
+width: 1px!important;
+overflow: hidden!important;
+display:block!important;
+}</style></aside>
+</section>
+
+<section id="step-1-the-question" class="title-slide slide level1 center">
+<h1>Step 1: The Question</h1>
+<div class="cell" data-fig-width="10" data-fig-height="3.4" data-layout-align="default">
+<div class="cell-output-display">
+<div>
+<p></p><figure class><p></p>
+<div>
+<svg width="960" height="326" viewbox="0.00 0.00 741.93 283.49" xmlns="http://www.w3.org/2000/svg" xlink="http://www.w3.org/1999/xlink" style="; max-width: none; max-height: none; display: block; margin: auto auto auto auto">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 279.49)">
+<title>s1</title>
+<polygon fill="white" stroke="transparent" points="-4,4 -4,-279.49 737.93,-279.49 737.93,4 -4,4"></polygon>
+<!-- MT&#45;&gt;D -->
+<!-- MT&#45;&gt;Y -->
+<!-- MT&#45;&gt;L -->
+<!-- D&#45;&gt;Y -->
+<g id="edge11" class="edge">
+<title>D-&gt;Y</title>
+<path fill="none" stroke="#172c83" stroke-width="3" d="M276.34,-138C359.75,-138 480.28,-138 561.62,-138" />
+<polygon fill="#172c83" stroke="#172c83" stroke-width="3" points="561.86,-140.8 569.86,-138 561.86,-135.2 561.86,-140.8"></polygon>
+</g>
+<!-- D&#45;&gt;L -->
+<!-- D&#45;&gt;S -->
+<!-- L&#45;&gt;Y -->
+<!-- Q&#45;&gt;L -->
+<!-- Q&#45;&gt;P -->
+<!-- Q&#45;&gt;S -->
+<!-- P&#45;&gt;Y -->
+<!-- MT -->
+<!-- D -->
+<g id="node2" class="node">
+<title>D</title>
+<ellipse fill="#e8ebf6" stroke="black" cx="181.64" cy="-138" rx="94.4" ry="18.84"></ellipse>
+<text text-anchor="middle" x="181.64" y="-132.9" font-family="Palatino" font-size="17.00">Applicant&#39;s origin</text>
+</g>
+<!-- Y -->
+<g id="node3" class="node">
+<title>Y</title>
+<ellipse fill="#e8ebf6" stroke="black" cx="649.64" cy="-138" rx="79.97" ry="18.84"></ellipse>
+<text text-anchor="middle" x="649.64" y="-132.9" font-family="Palatino" font-size="17.00">% voting &quot;No&quot;</text>
+</g>
+<!-- L -->
+<!-- Q -->
+<!-- P -->
+<!-- S -->
+</g>
+</svg>
+</div>
+<p></p></figure><p></p>
+</div>
+</div>
+</div>
+<ul>
+<li>Does an applicant’s origin, <strong>as voters saw it</strong>, change how many people vote “No”?</li>
+<li>The comparison: two applicants with the <em>same leaflet</em> except for origin</li>
+</ul>
+<aside class="notes">
+<p>Stress that this is the direct effect of origin on votes, holding the rest of the leaflet fixed. It is not the total effect of being born in Turkey on getting a passport, which would include every disadvantage that runs through education, job, language, etc.</p>
+<style type="text/css">
+span.MJX_Assistive_MathML {
+position:absolute!important;
+clip: rect(1px, 1px, 1px, 1px);
+padding: 1px 0 0 0!important;
+border: 0!important;
+height: 1px!important;
+width: 1px!important;
+overflow: hidden!important;
+display:block!important;
+}</style></aside>
+</section>
+
+<section id="step-2-confounders-and-mediators" class="title-slide slide level1 center">
+<h1>Step 2: Confounders and Mediators</h1>
+<div class="cell" data-fig-width="10" data-fig-height="3.4" data-layout-align="default">
+<div class="cell-output-display">
+<div>
+<p></p><figure class><p></p>
+<div>
+<svg width="960" height="326" viewbox="0.00 0.00 741.93 283.49" xmlns="http://www.w3.org/2000/svg" xlink="http://www.w3.org/1999/xlink" style="; max-width: none; max-height: none; display: block; margin: auto auto auto auto">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 279.49)">
+<title>s2</title>
+<polygon fill="white" stroke="transparent" points="-4,4 -4,-279.49 737.93,-279.49 737.93,4 -4,4"></polygon>
+<!-- MT&#45;&gt;D -->
+<g id="edge1" class="edge">
+<title>MT-&gt;D</title>
+<path fill="none" stroke="#404040" d="M80.16,-53.43C101.84,-71.5 131.69,-96.38 153.4,-114.47" />
+<polygon fill="#404040" stroke="#404040" points="151.64,-116.65 159.58,-119.62 155.22,-112.35 151.64,-116.65"></polygon>
+</g>
+<!-- MT&#45;&gt;Y -->
+<g id="edge3" class="edge">
+<title>MT-&gt;Y</title>
+<path fill="none" stroke="#404040" d="M104.28,-39.44C211.46,-58.81 456.3,-103.06 578.09,-125.07" />
+<polygon fill="#404040" stroke="#404040" points="577.92,-127.88 586.29,-126.55 578.92,-122.37 577.92,-127.88"></polygon>
+</g>
+<!-- MT&#45;&gt;L -->
+<g id="edge2" class="edge">
+<title>MT-&gt;L</title>
+<path fill="none" stroke="#404040" d="M104.17,-30.55C156.6,-31.11 238.45,-31.98 301.22,-32.65" />
+<polygon fill="#404040" stroke="#404040" points="301.53,-35.45 309.55,-32.74 301.59,-29.85 301.53,-35.45"></polygon>
+</g>
+<!-- D&#45;&gt;Y -->
+<g id="edge11" class="edge">
+<title>D-&gt;Y</title>
+<path fill="none" stroke="#172c83" stroke-width="3" d="M276.34,-138C359.75,-138 480.28,-138 561.62,-138" />
+<polygon fill="#172c83" stroke="#172c83" stroke-width="3" points="561.86,-140.8 569.86,-138 561.86,-135.2 561.86,-140.8"></polygon>
+</g>
+<!-- D&#45;&gt;L -->
+<g id="edge4" class="edge">
+<title>D-&gt;L</title>
+<path fill="none" stroke="#404040" d="M216.58,-120.53C243.46,-107.09 281.57,-88.03 315.27,-71.19" />
+<polygon fill="#404040" stroke="#404040" points="316.93,-73.49 322.83,-67.4 314.42,-68.48 316.93,-73.49"></polygon>
+</g>
+<!-- D&#45;&gt;S -->
+<!-- L&#45;&gt;Y -->
+<g id="edge5" class="edge">
+<title>L-&gt;Y</title>
+<path fill="none" stroke="#404040" d="M471.03,-66.06C513.9,-83.33 565.16,-103.98 601.75,-118.71" />
+<polygon fill="#404040" stroke="#404040" points="600.86,-121.37 609.33,-121.76 602.95,-116.18 600.86,-121.37"></polygon>
+</g>
+<!-- Q&#45;&gt;L -->
+<!-- Q&#45;&gt;P -->
+<!-- Q&#45;&gt;S -->
+<!-- P&#45;&gt;Y -->
+<!-- MT -->
+<g id="node1" class="node">
+<title>MT</title>
+<polygon fill="none" stroke="black" points="104.11,-53.3 -0.04,-53.3 -0.04,-6.7 104.11,-6.7 104.11,-53.3"></polygon>
+<text text-anchor="middle" x="52.04" y="-35.1" font-family="Palatino" font-size="17.00">Municipality,</text>
+<text text-anchor="middle" x="52.04" y="-14.7" font-family="Palatino" font-size="17.00">decade</text>
+</g>
+<!-- D -->
+<g id="node2" class="node">
+<title>D</title>
+<ellipse fill="#e8ebf6" stroke="black" cx="181.64" cy="-138" rx="94.4" ry="18.84"></ellipse>
+<text text-anchor="middle" x="181.64" y="-132.9" font-family="Palatino" font-size="17.00">Applicant&#39;s origin</text>
+</g>
+<!-- Y -->
+<g id="node3" class="node">
+<title>Y</title>
+<ellipse fill="#e8ebf6" stroke="black" cx="649.64" cy="-138" rx="79.97" ry="18.84"></ellipse>
+<text text-anchor="middle" x="649.64" y="-132.9" font-family="Palatino" font-size="17.00">% voting &quot;No&quot;</text>
+</g>
+<!-- L -->
+<g id="node4" class="node">
+<title>L</title>
+<polygon fill="none" stroke="black" points="471.1,-67.3 309.77,-67.3 309.77,0.1 471.1,0.1 471.1,-67.3"></polygon>
+<text text-anchor="middle" x="390.44" y="-48.9" font-family="Palatino" font-size="17.00">Other leaflet info</text>
+<text text-anchor="middle" x="390.44" y="-28.5" font-family="Palatino" font-size="17.00">(education, skill,</text>
+<text text-anchor="middle" x="390.44" y="-8.1" font-family="Palatino" font-size="17.00">language, integration)</text>
+</g>
+<!-- Q -->
+<!-- P -->
+<!-- S -->
+</g>
+</svg>
+</div>
+<p></p></figure><p></p>
+</div>
+</div>
+</div>
+<ul>
+<li><strong>Municipality, decade</strong>: who applies <em>and</em> how voters feel vary by place and time: back-door paths, blocked with fixed effects</li>
+<li><strong>Leaflet info</strong>: origin shapes education, job, language, so these are <strong>mediators</strong>. Adjusting for them is <em>deliberate</em>: the estimand is origin’s effect <strong>holding the leaflet fixed</strong></li>
+</ul>
+<aside class="notes">
+<p>Key teaching point: “don’t control for mediators” is a rule about the total effect. Here the authors want the direct effect, because the direct effect is what “discrimination” means: different treatment of otherwise identical files. Note the arrows go origin -&gt; credentials, never the other way round: origin comes first in time. An alternative framing some students will draw: a latent “applicant background” node causing both origin and credentials. Either is defensible; the important thing is to say which and what estimand it implies. Municipality -&gt; leaflet info: officials in each municipality wrote the integration/language assessments (footnote 30), and their style varies across municipalities.</p>
+<style type="text/css">
+span.MJX_Assistive_MathML {
+position:absolute!important;
+clip: rect(1px, 1px, 1px, 1px);
+padding: 1px 0 0 0!important;
+border: 0!important;
+height: 1px!important;
+width: 1px!important;
+overflow: hidden!important;
+display:block!important;
+}</style></aside>
+</section>
+
+<section id="step-3-what-we-cant-see" class="title-slide slide level1 center">
+<h1>Step 3: What We Can’t See</h1>
+<div class="cell" data-fig-width="10" data-fig-height="3.4" data-layout-align="default">
+<div class="cell-output-display">
+<div>
+<p></p><figure class><p></p>
+<div>
+<svg width="960" height="326" viewbox="0.00 0.00 741.93 283.49" xmlns="http://www.w3.org/2000/svg" xlink="http://www.w3.org/1999/xlink" style="; max-width: none; max-height: none; display: block; margin: auto auto auto auto">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 279.49)">
+<title>s3</title>
+<polygon fill="white" stroke="transparent" points="-4,4 -4,-279.49 737.93,-279.49 737.93,4 -4,4"></polygon>
+<!-- MT&#45;&gt;D -->
+<g id="edge1" class="edge">
+<title>MT-&gt;D</title>
+<path fill="none" stroke="#404040" d="M80.16,-53.43C101.84,-71.5 131.69,-96.38 153.4,-114.47" />
+<polygon fill="#404040" stroke="#404040" points="151.64,-116.65 159.58,-119.62 155.22,-112.35 151.64,-116.65"></polygon>
+</g>
+<!-- MT&#45;&gt;Y -->
+<g id="edge3" class="edge">
+<title>MT-&gt;Y</title>
+<path fill="none" stroke="#404040" d="M104.28,-39.44C211.46,-58.81 456.3,-103.06 578.09,-125.07" />
+<polygon fill="#404040" stroke="#404040" points="577.92,-127.88 586.29,-126.55 578.92,-122.37 577.92,-127.88"></polygon>
+</g>
+<!-- MT&#45;&gt;L -->
+<g id="edge2" class="edge">
+<title>MT-&gt;L</title>
+<path fill="none" stroke="#404040" d="M104.17,-30.55C156.6,-31.11 238.45,-31.98 301.22,-32.65" />
+<polygon fill="#404040" stroke="#404040" points="301.53,-35.45 309.55,-32.74 301.59,-29.85 301.53,-35.45"></polygon>
+</g>
+<!-- D&#45;&gt;Y -->
+<g id="edge11" class="edge">
+<title>D-&gt;Y</title>
+<path fill="none" stroke="#172c83" stroke-width="3" d="M276.34,-138C359.75,-138 480.28,-138 561.62,-138" />
+<polygon fill="#172c83" stroke="#172c83" stroke-width="3" points="561.86,-140.8 569.86,-138 561.86,-135.2 561.86,-140.8"></polygon>
+</g>
+<!-- D&#45;&gt;L -->
+<g id="edge4" class="edge">
+<title>D-&gt;L</title>
+<path fill="none" stroke="#404040" d="M216.58,-120.53C243.46,-107.09 281.57,-88.03 315.27,-71.19" />
+<polygon fill="#404040" stroke="#404040" points="316.93,-73.49 322.83,-67.4 314.42,-68.48 316.93,-73.49"></polygon>
+</g>
+<!-- D&#45;&gt;S -->
+<!-- L&#45;&gt;Y -->
+<g id="edge5" class="edge">
+<title>L-&gt;Y</title>
+<path fill="none" stroke="#404040" d="M471.03,-66.06C513.9,-83.33 565.16,-103.98 601.75,-118.71" />
+<polygon fill="#404040" stroke="#404040" points="600.86,-121.37 609.33,-121.76 602.95,-116.18 600.86,-121.37"></polygon>
+</g>
+<!-- Q&#45;&gt;L -->
+<g id="edge6" class="edge">
+<title>Q-&gt;L</title>
+<path fill="none" stroke="#404040" stroke-dasharray="5,2" d="M429.82,-209.32C421.69,-173.03 408.62,-114.73 399.79,-75.33" />
+<polygon fill="#404040" stroke="#404040" points="402.45,-74.42 397.97,-67.22 396.99,-75.64 402.45,-74.42"></polygon>
+</g>
+<!-- Q&#45;&gt;P -->
+<g id="edge7" class="edge">
+<title>Q-&gt;P</title>
+<path fill="none" stroke="#404040" stroke-dasharray="5,2" d="M516.87,-242.4C518.27,-242.4 519.68,-242.4 521.1,-242.4" />
+<polygon fill="#404040" stroke="#404040" points="521.23,-245.2 529.23,-242.4 521.23,-239.6 521.23,-245.2"></polygon>
+</g>
+<!-- Q&#45;&gt;S -->
+<!-- P&#45;&gt;Y -->
+<g id="edge8" class="edge">
+<title>P-&gt;Y</title>
+<path fill="none" stroke="#b2182b" stroke-width="2.5" stroke-dasharray="5,2" d="M637.38,-209.08C639.85,-194.75 642.7,-178.22 645.03,-164.72" />
+<polygon fill="#b2182b" stroke="#b2182b" stroke-width="2.5" points="647.8,-165.1 646.4,-156.74 642.29,-164.15 647.8,-165.1"></polygon>
+</g>
+<!-- MT -->
+<g id="node1" class="node">
+<title>MT</title>
+<polygon fill="none" stroke="black" points="104.11,-53.3 -0.04,-53.3 -0.04,-6.7 104.11,-6.7 104.11,-53.3"></polygon>
+<text text-anchor="middle" x="52.04" y="-35.1" font-family="Palatino" font-size="17.00">Municipality,</text>
+<text text-anchor="middle" x="52.04" y="-14.7" font-family="Palatino" font-size="17.00">decade</text>
+</g>
+<!-- D -->
+<g id="node2" class="node">
+<title>D</title>
+<ellipse fill="#e8ebf6" stroke="black" cx="181.64" cy="-138" rx="94.4" ry="18.84"></ellipse>
+<text text-anchor="middle" x="181.64" y="-132.9" font-family="Palatino" font-size="17.00">Applicant&#39;s origin</text>
+</g>
+<!-- Y -->
+<g id="node3" class="node">
+<title>Y</title>
+<ellipse fill="#e8ebf6" stroke="black" cx="649.64" cy="-138" rx="79.97" ry="18.84"></ellipse>
+<text text-anchor="middle" x="649.64" y="-132.9" font-family="Palatino" font-size="17.00">% voting &quot;No&quot;</text>
+</g>
+<!-- L -->
+<g id="node4" class="node">
+<title>L</title>
+<polygon fill="none" stroke="black" points="471.1,-67.3 309.77,-67.3 309.77,0.1 471.1,0.1 471.1,-67.3"></polygon>
+<text text-anchor="middle" x="390.44" y="-48.9" font-family="Palatino" font-size="17.00">Other leaflet info</text>
+<text text-anchor="middle" x="390.44" y="-28.5" font-family="Palatino" font-size="17.00">(education, skill,</text>
+<text text-anchor="middle" x="390.44" y="-8.1" font-family="Palatino" font-size="17.00">language, integration)</text>
+</g>
+<!-- Q -->
+<g id="node5" class="node">
+<title>Q</title>
+<ellipse fill="none" stroke="black" stroke-dasharray="5,2" cx="437.24" cy="-242.4" rx="79.67" ry="33.19"></ellipse>
+<text text-anchor="middle" x="437.24" y="-247.5" font-family="Palatino" font-size="17.00">Unobserved</text>
+<text text-anchor="middle" x="437.24" y="-227.1" font-family="Palatino" font-size="17.00">applicant traits</text>
+</g>
+<!-- P -->
+<g id="node6" class="node">
+<title>P</title>
+<ellipse fill="none" stroke="black" stroke-dasharray="5,2" cx="631.64" cy="-242.4" rx="102.08" ry="33.19"></ellipse>
+<text text-anchor="middle" x="631.64" y="-247.5" font-family="Palatino" font-size="17.00">Private information</text>
+<text text-anchor="middle" x="631.64" y="-227.1" font-family="Palatino" font-size="17.00">(friends, gossip)</text>
+</g>
+<!-- S -->
+</g>
+</svg>
+</div>
+<p></p></figure><p></p>
+</div>
+</div>
+</div>
+<ul>
+<li>The design’s key assumption: “a typical voter has no private information about the applicants that goes beyond the information provided in the leaflets” <span class="citation" data-cites="hainmueller2013who">(<a href="#/references" role="doc-biblioref" onclick>Hainmueller and Hangartner 2013, 164</a>)</span></li>
+<li>In DAG terms: the <strong>red arrow is absent</strong> (or too weak to matter)</li>
+</ul>
+<aside class="notes">
+<p>This is the core of the paper’s identification argument: if voters know only what is in the leaflet, and we observe the leaflet, then we observe everything that drives the decision. That is what makes the design “experiment-like”, rather than origin being as-if randomly assigned. How the authors probe the red arrow: (1) private information should matter less in large municipalities, but the origin penalty is about the same in large (&gt;5,000 voters) and small municipalities (Table 4: Yugoslavia 15.6 vs 13.4, Turkey 13.2 vs 13.5); (2) Rosenbaum sensitivity analysis: a hidden confounder would need to shift the odds of “treatment” roughly 9 to 11-fold to overturn the matching result (Table 5: Gamma 8.7 to 10.9). Authors’ nuance (p. 173): gossip that is <em>targeted</em> at particular origin groups is arguably part of the origin effect, not a confounder. The worry is unobserved differences, e.g. in how well applicants mobilise friends, that happen to correlate with origin.</p>
+<style type="text/css">
+span.MJX_Assistive_MathML {
+position:absolute!important;
+clip: rect(1px, 1px, 1px, 1px);
+padding: 1px 0 0 0!important;
+border: 0!important;
+height: 1px!important;
+width: 1px!important;
+overflow: hidden!important;
+display:block!important;
+}</style></aside>
+</section>
+
+<section id="step-4-who-ends-up-in-the-data" class="title-slide slide level1 center">
+<h1>Step 4: Who Ends Up in the Data?</h1>
+<div class="cell" data-fig-width="10" data-fig-height="3.4" data-layout-align="default">
+<div class="cell-output-display">
+<div>
+<p></p><figure class><p></p>
+<div>
+<svg width="960" height="326" viewbox="0.00 0.00 741.93 283.49" xmlns="http://www.w3.org/2000/svg" xlink="http://www.w3.org/1999/xlink" style="; max-width: none; max-height: none; display: block; margin: auto auto auto auto">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 279.49)">
+<title>s4</title>
+<polygon fill="white" stroke="transparent" points="-4,4 -4,-279.49 737.93,-279.49 737.93,4 -4,4"></polygon>
+<!-- MT&#45;&gt;D -->
+<g id="edge1" class="edge">
+<title>MT-&gt;D</title>
+<path fill="none" stroke="#404040" d="M80.16,-53.43C101.84,-71.5 131.69,-96.38 153.4,-114.47" />
+<polygon fill="#404040" stroke="#404040" points="151.64,-116.65 159.58,-119.62 155.22,-112.35 151.64,-116.65"></polygon>
+</g>
+<!-- MT&#45;&gt;Y -->
+<g id="edge3" class="edge">
+<title>MT-&gt;Y</title>
+<path fill="none" stroke="#404040" d="M104.28,-39.44C211.46,-58.81 456.3,-103.06 578.09,-125.07" />
+<polygon fill="#404040" stroke="#404040" points="577.92,-127.88 586.29,-126.55 578.92,-122.37 577.92,-127.88"></polygon>
+</g>
+<!-- MT&#45;&gt;L -->
+<g id="edge2" class="edge">
+<title>MT-&gt;L</title>
+<path fill="none" stroke="#404040" d="M104.17,-30.55C156.6,-31.11 238.45,-31.98 301.22,-32.65" />
+<polygon fill="#404040" stroke="#404040" points="301.53,-35.45 309.55,-32.74 301.59,-29.85 301.53,-35.45"></polygon>
+</g>
+<!-- D&#45;&gt;Y -->
+<g id="edge11" class="edge">
+<title>D-&gt;Y</title>
+<path fill="none" stroke="#172c83" stroke-width="3" d="M276.34,-138C359.75,-138 480.28,-138 561.62,-138" />
+<polygon fill="#172c83" stroke="#172c83" stroke-width="3" points="561.86,-140.8 569.86,-138 561.86,-135.2 561.86,-140.8"></polygon>
+</g>
+<!-- D&#45;&gt;L -->
+<g id="edge4" class="edge">
+<title>D-&gt;L</title>
+<path fill="none" stroke="#404040" d="M216.58,-120.53C243.46,-107.09 281.57,-88.03 315.27,-71.19" />
+<polygon fill="#404040" stroke="#404040" points="316.93,-73.49 322.83,-67.4 314.42,-68.48 316.93,-73.49"></polygon>
+</g>
+<!-- D&#45;&gt;S -->
+<g id="edge9" class="edge">
+<title>D-&gt;S</title>
+<path fill="none" stroke="#404040" d="M195.15,-156.66C205.5,-170.96 220.06,-191.06 232.48,-208.21" />
+<polygon fill="#404040" stroke="#404040" points="230.34,-210.03 237.3,-214.86 234.87,-206.74 230.34,-210.03"></polygon>
+</g>
+<!-- L&#45;&gt;Y -->
+<g id="edge5" class="edge">
+<title>L-&gt;Y</title>
+<path fill="none" stroke="#404040" d="M471.03,-66.06C513.9,-83.33 565.16,-103.98 601.75,-118.71" />
+<polygon fill="#404040" stroke="#404040" points="600.86,-121.37 609.33,-121.76 602.95,-116.18 600.86,-121.37"></polygon>
+</g>
+<!-- Q&#45;&gt;L -->
+<g id="edge6" class="edge">
+<title>Q-&gt;L</title>
+<path fill="none" stroke="#404040" stroke-dasharray="5,2" d="M429.82,-209.32C421.69,-173.03 408.62,-114.73 399.79,-75.33" />
+<polygon fill="#404040" stroke="#404040" points="402.45,-74.42 397.97,-67.22 396.99,-75.64 402.45,-74.42"></polygon>
+</g>
+<!-- Q&#45;&gt;P -->
+<g id="edge7" class="edge">
+<title>Q-&gt;P</title>
+<path fill="none" stroke="#404040" stroke-dasharray="5,2" d="M516.87,-242.4C518.27,-242.4 519.68,-242.4 521.1,-242.4" />
+<polygon fill="#404040" stroke="#404040" points="521.23,-245.2 529.23,-242.4 521.23,-239.6 521.23,-245.2"></polygon>
+</g>
+<!-- Q&#45;&gt;S -->
+<g id="edge10" class="edge">
+<title>Q-&gt;S</title>
+<path fill="none" stroke="#404040" stroke-dasharray="5,2" d="M357.5,-242.4C350.34,-242.4 343.08,-242.4 335.93,-242.4" />
+<polygon fill="#404040" stroke="#404040" points="335.58,-239.6 327.58,-242.4 335.58,-245.2 335.58,-239.6"></polygon>
+</g>
+<!-- P&#45;&gt;Y -->
+<g id="edge8" class="edge">
+<title>P-&gt;Y</title>
+<path fill="none" stroke="#b2182b" stroke-width="2.5" stroke-dasharray="5,2" d="M637.38,-209.08C639.85,-194.75 642.7,-178.22 645.03,-164.72" />
+<polygon fill="#b2182b" stroke="#b2182b" stroke-width="2.5" points="647.8,-165.1 646.4,-156.74 642.29,-164.15 647.8,-165.1"></polygon>
+</g>
+<!-- MT -->
+<g id="node1" class="node">
+<title>MT</title>
+<polygon fill="none" stroke="black" points="104.11,-53.3 -0.04,-53.3 -0.04,-6.7 104.11,-6.7 104.11,-53.3"></polygon>
+<text text-anchor="middle" x="52.04" y="-35.1" font-family="Palatino" font-size="17.00">Municipality,</text>
+<text text-anchor="middle" x="52.04" y="-14.7" font-family="Palatino" font-size="17.00">decade</text>
+</g>
+<!-- D -->
+<g id="node2" class="node">
+<title>D</title>
+<ellipse fill="#e8ebf6" stroke="black" cx="181.64" cy="-138" rx="94.4" ry="18.84"></ellipse>
+<text text-anchor="middle" x="181.64" y="-132.9" font-family="Palatino" font-size="17.00">Applicant&#39;s origin</text>
+</g>
+<!-- Y -->
+<g id="node3" class="node">
+<title>Y</title>
+<ellipse fill="#e8ebf6" stroke="black" cx="649.64" cy="-138" rx="79.97" ry="18.84"></ellipse>
+<text text-anchor="middle" x="649.64" y="-132.9" font-family="Palatino" font-size="17.00">% voting &quot;No&quot;</text>
+</g>
+<!-- L -->
+<g id="node4" class="node">
+<title>L</title>
+<polygon fill="none" stroke="black" points="471.1,-67.3 309.77,-67.3 309.77,0.1 471.1,0.1 471.1,-67.3"></polygon>
+<text text-anchor="middle" x="390.44" y="-48.9" font-family="Palatino" font-size="17.00">Other leaflet info</text>
+<text text-anchor="middle" x="390.44" y="-28.5" font-family="Palatino" font-size="17.00">(education, skill,</text>
+<text text-anchor="middle" x="390.44" y="-8.1" font-family="Palatino" font-size="17.00">language, integration)</text>
+</g>
+<!-- Q -->
+<g id="node5" class="node">
+<title>Q</title>
+<ellipse fill="none" stroke="black" stroke-dasharray="5,2" cx="437.24" cy="-242.4" rx="79.67" ry="33.19"></ellipse>
+<text text-anchor="middle" x="437.24" y="-247.5" font-family="Palatino" font-size="17.00">Unobserved</text>
+<text text-anchor="middle" x="437.24" y="-227.1" font-family="Palatino" font-size="17.00">applicant traits</text>
+</g>
+<!-- P -->
+<g id="node6" class="node">
+<title>P</title>
+<ellipse fill="none" stroke="black" stroke-dasharray="5,2" cx="631.64" cy="-242.4" rx="102.08" ry="33.19"></ellipse>
+<text text-anchor="middle" x="631.64" y="-247.5" font-family="Palatino" font-size="17.00">Private information</text>
+<text text-anchor="middle" x="631.64" y="-227.1" font-family="Palatino" font-size="17.00">(friends, gossip)</text>
+</g>
+<!-- S -->
+<g id="node7" class="node">
+<title>S</title>
+<polygon fill="none" stroke="black" points="323.58,-265.71 190.89,-265.71 190.89,-219.09 323.58,-219.09 323.58,-265.71"></polygon>
+<polygon fill="none" stroke="black" points="327.58,-269.7 186.89,-269.7 186.89,-215.1 327.58,-215.1 327.58,-269.7"></polygon>
+<text text-anchor="middle" x="257.24" y="-247.5" font-family="Palatino" font-size="17.00">Reached the vote</text>
+<text text-anchor="middle" x="257.24" y="-227.1" font-family="Palatino" font-size="17.00">(eligible, applied)</text>
+</g>
+</g>
+</svg>
+</div>
+<p></p></figure><p></p>
+</div>
+</div>
+</div>
+<ul>
+<li>We only see applicants who <strong>reached a vote</strong>: the sample conditions on a <strong>collider</strong></li>
+<li>Authors: this does not threaten internal validity, but makes the estimate a <strong>lower bound</strong> on discrimination in the whole process (p. 165)</li>
+<li><em>Our reading, not the paper’s</em>: the remaining non-causal paths all run through the <strong>red arrow</strong>, so one assumption does the work twice</li>
+</ul>
+<aside class="notes">
+<p>Walk the paths after adjusting for {municipality, decade, leaflet info, selection}: - D -&gt; leaflet -&gt; Y: blocked (adjusted). - D &lt;- municipality -&gt; Y, D &lt;- decade -&gt; Y: blocked. - D -&gt; selection &lt;- unobserved traits -&gt; private info -&gt; Y: OPEN, because selection is a collider we condition on. - D -&gt; leaflet &lt;- unobserved traits -&gt; private info -&gt; Y: OPEN, same logic. Every remaining non-causal path runs through private info -&gt; Y. Delete that arrow and only D -&gt; Y remains. This is my reconstruction (d-separation on this DAG), not a claim the authors make in these terms. Why “lower bound”: discrimination that deters people from applying, or that operates before the vote, is not captured.</p>
+<style type="text/css">
+span.MJX_Assistive_MathML {
+position:absolute!important;
+clip: rect(1px, 1px, 1px, 1px);
+padding: 1px 0 0 0!important;
+border: 0!important;
+height: 1px!important;
+width: 1px!important;
+overflow: hidden!important;
+display:block!important;
+}</style></aside>
+</section>
+
+<section id="discussion-is-it-a-natural-experiment" class="title-slide slide level1 center">
+<h1>Discussion: Is It a Natural Experiment?</h1>
+<ol type="1">
+<li>Origin is <strong>not</strong> randomly assigned. What, then, justifies “natural experiment” in the title? Is the label fair?</li>
+<li>Officials wrote the integration and language assessments that voters read. What if those assessments <strong>themselves depend on origin</strong>? Which way would that bias the estimate? <em>(Not raised in the paper’s main text)</em></li>
+<li>The authors call their estimate a <strong>lower bound</strong> (selection into applying) but say it may be an <strong>upper bound</strong> compared with other Swiss municipalities (pp. 166–167). How can both be true?</li>
+<li>Discrimination is much stronger in more xenophobic municipalities. Where does <strong>effect modification</strong> go in a DAG?</li>
+</ol>
+<aside class="notes">
+<p>Possible points (my suggestions, to prompt, not an answer key): 1. The “experiment” is in the information set, not the assignment: researchers observe what decision-makers observed, rather like an audit or vignette study run by history. A sceptic might say it is selection-on-observables with an unusually good covariate set; the title is arguably generous. Both views are defensible. 2. If officials’ assessments are biased against some origins, adjusting for them absorbs that part of the discrimination, so the estimate captures discrimination by voters <em>beyond</em> officials. It would understate total discrimination in the process. 3. Lower bound vs upper bound is internal vs external validity: within these municipalities, the vote-stage estimate misses earlier discrimination; but municipalities that chose referendums might be more xenophobic than others (the authors find ballot-box municipalities look similar on observables, Table 2). 4. DAGs encode which variables affect which, not the functional form; interactions/heterogeneity do not appear as arrows. That is a limitation worth naming.</p>
+<style type="text/css">
+span.MJX_Assistive_MathML {
+position:absolute!important;
+clip: rect(1px, 1px, 1px, 1px);
+padding: 1px 0 0 0!important;
+border: 0!important;
+height: 1px!important;
+width: 1px!important;
+overflow: hidden!important;
+display:block!important;
+}</style></aside>
+</section>
+
+<section id="class-test-practice-paper-3" class="title-slide slide level1 center">
+<h1>Class Test: Practice Paper 3</h1>
+<p>On Moodle: <em>Summative assessments</em> &gt; <em>Information and resources for the in-class test</em> (also in the <code>week10</code> folder on GitHub)</p>
+<ol type="1">
+<li><strong>Read</strong> the paper and pick <strong>one</strong> of the three projects (5 min)</li>
+<li><strong>Draft</strong> answers to questions 1–4 on your own, in bullet points (10 min)</li>
+<li><strong>Pair up</strong> with someone who picked the same project. Find one point your partner made that you missed (7 min)</li>
+<li><strong>Share</strong>: what would a marker most want to see said about this project? (8 min)</li>
+</ol>
+<p><br></p>
+<blockquote>
+<p>There is no single best answer. Several different answers can all be very good.</p>
+</blockquote>
+<aside class="notes">
+<p>30 minutes in total. Keep to the clock: students need practice writing under time pressure. Possible prompts for the plenary (my suggestions, not an answer key): - Project A: RQ2 asks about the <em>global effectiveness</em> of movements, which 12 interviews with leaders cannot assess; RQ3 overreaches towards general principles. Sampling on society names containing “activist” is a curious frame. - Project B: n = 8, uneven topic coverage across interviews; crisis type is confounded with country, which the authors partly acknowledge. - Project C: the one causal design; see next slide.</p>
+<style type="text/css">
+span.MJX_Assistive_MathML {
+position:absolute!important;
+clip: rect(1px, 1px, 1px, 1px);
+padding: 1px 0 0 0!important;
+border: 0!important;
+height: 1px!important;
+width: 1px!important;
+overflow: hidden!important;
+display:block!important;
+}</style></aside>
+</section>
+
+<section id="debrief-project-c-through-todays-lens" class="title-slide slide level1 center">
+<h1>Debrief: Project C Through Today’s Lens</h1>
+<p>If anyone picked Project C (digital-wellbeing initiatives and stress):</p>
+<ul>
+<li>Sketch its DAG: what is <span class="math inline">\(D\)</span>, what is <span class="math inline">\(Y\)</span>, how did departments come to adopt the initiative?</li>
+<li>The analysis <strong>controls for workload</strong>. Confounder, or something the initiative itself changes?</li>
+<li>RQ2 asks about <strong>intensity of compliance</strong>. Does the DiD design answer that question, or only RQ1?</li>
+<li>What would make parallel trends plausible here? What could the weekly surveys show <em>before</em> implementation?</li>
+</ul>
+<aside class="notes">
+<p>Possible points: - Adoption was not randomised, and the description does not say how departments came to adopt, so adoption may follow stress levels or managerial culture: parallel trends is the key assumption, and the weekly pre-period surveys allow a pre-trend check. - If the initiative reduces workload (or how workload is recorded), controlling for it is a bad control: it adjusts away part of the effect. - Compliance is chosen by employees; those who can comply may be less busy or less stressed to begin with. The DiD identifies the effect of department adoption (RQ1, intention-to-treat), not of compliance intensity (RQ2). Department adoption could serve as an instrument for compliance, with its own assumptions. - Also: self-reported stress among people who know they are in a wellbeing scheme; few departments/clusters; email activity as a proxy for participation.</p>
+<style type="text/css">
+span.MJX_Assistive_MathML {
+position:absolute!important;
+clip: rect(1px, 1px, 1px, 1px);
+padding: 1px 0 0 0!important;
+border: 0!important;
+height: 1px!important;
+width: 1px!important;
+overflow: hidden!important;
+display:block!important;
+}</style></aside>
+</section>
+
+<section id="if-time-formulating-causal-questions" class="title-slide slide level1 center">
+<h1>If Time: Formulating Causal Questions</h1>
 <ol type="1">
 <li>Using your peers’ research question:
 <ul>
@@ -1267,6 +2038,7 @@ Zach Dickson
 <ul>
 <li>An ideal (ethical) experiment to answer it.</li>
 <li>An identification strategy for observational data.</li>
+<li>A rough DAG: what would you need to adjust for, and what would you have to assume away?</li>
 </ul></li>
 <li>Share and critique strategies as a group.</li>
 </ol>
@@ -1282,6 +2054,8 @@ Zach Dickson
 <li>Experimental ideal and its limitations.</li>
 <li>Robust identification strategies in observational settings.</li>
 </ul></li>
+<li>A DAG makes the identifying assumptions visible. In the Swiss case, almost everything rests on one missing arrow: voters knew (almost) only what was in the leaflet.</li>
+<li>Whether to adjust for a variable depends on the <strong>estimand</strong>: the Swiss study adjusts for mediators on purpose.</li>
 <li><strong>Further Reading</strong>:
 <ul>
 <li>MY457: Causal Inference in Observational Studies.</li>
@@ -1299,13 +2073,6 @@ Zach Dickson
 </ul></li>
 <li>Open floor for questions and comments.</li>
 </ul>
-</section>
-
-<section id="practice-test-v2" class="title-slide slide level1 center">
-<h1>Practice Test v2</h1>
-<blockquote>
-<p><a href="https://github.com/z-dickson/MY400/tree/main/week10">https://github.com/z-dickson/MY400/tree/main/week10</a></p>
-</blockquote>
 </section>
 
 <section id="phd-options" class="title-slide slide level1 center">
@@ -1341,8 +2108,16 @@ Zach Dickson
 
 <section id="references" class="title-slide slide level1 smaller scrollable">
 <h1>References</h1>
-<div id="refs" role="list">
-
+<div id="refs" class="references csl-bib-body hanging-indent" data-entry-spacing="0" role="list">
+<div id="ref-angrist2009mostly" class="csl-entry" role="listitem">
+Angrist, Joshua D., and Jörn-Steffen Pischke. 2009. <em>Mostly Harmless Econometrics: An Empiricist’s Companion</em>. Princeton University Press.
+</div>
+<div id="ref-hainmueller2013who" class="csl-entry" role="listitem">
+Hainmueller, Jens, and Dominik Hangartner. 2013. <span>“Who Gets a Swiss Passport? A Natural Experiment in Immigrant Discrimination.”</span> <em>American Political Science Review</em> 107 (1): 159–87. <a href="https://doi.org/10.1017/S0003055412000494">https://doi.org/10.1017/S0003055412000494</a>.
+</div>
+<div id="ref-hernan2018c" class="csl-entry" role="listitem">
+Hernán, Miguel A. 2018. <span>“The <span>C</span>-Word: Scientific Euphemisms Do Not Improve Causal Inference from Observational Data.”</span> <em>American Journal of Public Health</em> 108 (5): 616–19. <a href="https://doi.org/10.2105/AJPH.2018.304337">https://doi.org/10.2105/AJPH.2018.304337</a>.
+</div>
 </div>
 
 </section>

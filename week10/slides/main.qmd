@@ -5,7 +5,7 @@ author: Zach Dickson
 institute: London School of Economics
 bibliography: references.bib
 format:
-  revealjs: 
+  revealjs:
     fontsize: 1.5em
     logo: images/LSE_logo.png
     embed-resources: true
@@ -32,10 +32,23 @@ format:
   - Understand the potential outcomes framework.
   - Explore the fundamental problem of causal inference.
   - Discuss tools for addressing causation in observational and experimental research.
+  - Draw a causal argument as a DAG: what is adjusted for, and what is assumed away.
 - **Readings**:
-  - Angrist & Pischke (2009): *Mostly Harmless Econometrics*.
-  - Hernán (2018): *The C-Word*.
-  - Abdelgadir & Fouka (2020): *French Headscarf Ban*
+  - @angrist2009mostly: *Mostly Harmless Econometrics*, Part I.
+  - @hernan2018c: *The C-Word*.
+  - @hainmueller2013who: *Who Gets a Swiss Passport?*
+
+
+# Today
+
+1. **Recap**: potential outcomes and identification strategies
+2. **Drawing the DAG**: who gets a Swiss passport? (~30 min)
+3. **Class test**: practice paper 3 (30&nbsp;min)
+4. **If time**: formulating causal questions
+
+::: {.notes}
+Items 2 and 3 take priority. Keep the recap brisk; activity 4 only if time allows.
+:::
 
 
 # What is Causal Inference?
@@ -45,8 +58,8 @@ format:
 - **Central Challenge**:
   - The Fundamental Problem of Causal Inference.
   - We observe only one potential outcome (treated or untreated) for each unit.
-    - e.g. the counterfactual is unobservable 
-    - scope conditions 
+    - e.g. the counterfactual is unobservable
+    - scope conditions
 
 
 # Potential Outcomes Framework
@@ -103,6 +116,8 @@ format:
   - Match treated and control units on observed covariates.
 - **Example**:
   - Effects of a training program on employment outcomes.
+- **This week's reading**:
+  - Hainmueller & Hangartner combine regression (with fixed effects) and matching, then ask how strong a *hidden* confounder would have to be to overturn the result.
 
 # Regression Discontinuity (RD)
 
@@ -130,27 +145,6 @@ format:
   - Effects of education on earnings using compulsory schooling laws as an instrument.
 
 
-# Case Study: French Headscarf Ban
-
-- **Research Question**:
-  - How did the 2004 French headscarf ban affect Muslim women’s socioeconomic outcomes?
-- **Methodology**:
-  - Difference-in-Differences:
-    - Compare Muslim girls before/after the ban.
-    - Use non-Muslim girls as a control group.
-
-
-
-# Group Activity 1: Evaluate the French Ban Study
-
-- **Questions**:
-  1. What are the main threats to causal inference in this study?
-  2. How does the DiD approach address confounding?
-  3. What assumptions must hold for the DiD results to be valid?
-- **Discuss**:
-  - Strengths and limitations of the identification strategy.
-
-
 
 # The Role of Assumptions
 
@@ -159,6 +153,7 @@ format:
 - Observational studies require:
   - Clear identification strategies.
   - Robust sensitivity analyses.
+- A **DAG** (directed acyclic graph) is a way of writing those assumptions down, so others can see and dispute them.
 
 
 
@@ -171,7 +166,306 @@ format:
 
 
 
-# Group Activity 2: Formulating Causal Questions
+# DAGs in One Slide
+
+```{dot}
+//| fig-width: 10
+//| fig-height: 2.4
+digraph primer {
+  layout=neato; splines=true;
+  node [fontname="Palatino", fontsize=18, shape=circle, width=0.55, fixedsize=true];
+  edge [arrowsize=0.8, color="grey25"];
+  lab1 [label="Confounder (fork)", shape=plaintext, width=2.4, pos="1.1,2.15!"];
+  C1 [label="C", pos="1.1,1.35!"]; D1 [label="D", pos="0.2,0.3!"]; Y1 [label="Y", pos="2.0,0.3!"];
+  C1 -> D1; C1 -> Y1; D1 -> Y1;
+  lab2 [label="Mediator (chain)", shape=plaintext, width=2.4, pos="4.6,2.15!"];
+  D2 [label="D", pos="3.7,0.3!"]; M2 [label="M", pos="4.6,1.35!"]; Y2 [label="Y", pos="5.5,0.3!"];
+  D2 -> M2; M2 -> Y2; D2 -> Y2;
+  lab3 [label="Collider", shape=plaintext, width=2.4, pos="8.1,2.15!"];
+  D3 [label="D", pos="7.2,0.3!"]; S3 [label="S", pos="7.75,1.35!"]; U3 [label="U", pos="9.0,1.35!"]; Y3 [label="Y", pos="9.0,0.3!"];
+  D3 -> S3; U3 -> S3; U3 -> Y3; D3 -> Y3;
+}
+```
+
+- **Arrows** are causal claims; a **missing** arrow is a stronger claim than a drawn one
+- **Confounder**: adjust for it to block the back-door path D ← C → Y
+- **Mediator**: adjusting for it removes part of the effect. Fine if you *want* only the direct effect
+- **Collider**: adjusting for it (or selecting on it) *opens* a spurious path D → S ← U → Y
+- On the following slides: **box** = adjusted for, **dashed** = unobserved
+
+::: {.notes}
+Students may or may not have seen DAGs in the lecture; this is a two-minute primer, enough to do the activity.
+The collider example is the one most people find counter-intuitive: conditioning on a common effect creates an association between its causes.
+:::
+
+
+
+# Case Study: Who Gets a Swiss Passport?
+
+- **Setting**: until 2003, some Swiss municipalities decided citizenship applications by **secret-ballot referendum**
+  - Before each vote, citizens received an official **leaflet** describing each applicant: origin, age, education, job, language skills, integration assessment, years in Switzerland
+- **Data**: 2,429 referendums in 44 municipalities, 1970--2003, collected from municipal archives
+- **Design**: regress the % voting "No" on everything in the leaflet, with municipality and decade fixed effects; then matching and a sensitivity analysis
+- **Headline result**: applicants from (the former) Yugoslavia and Turkey get about **13--15 percentage points** more "No" votes than observably similar applicants from richer northern and western European countries
+  - roughly 40% above the average "No" share (36.7%); rejection probability up about 0.3 (average 0.24)
+- Language skills and assessed integration barely matter once origin and credentials are accounted for
+
+::: {.notes}
+Numbers from Table 3, Model 1 (p. 171): Yugoslavia +14.59 pp (SE 1.00), Turkey +13.26 pp (SE 1.23); Model 2 (linear probability model for rejection): +0.30 and +0.29. Language dummies jointly insignificant (p = 0.23).
+Mechanisms, if asked: interactions with credentials (statistical discrimination) and with municipal anti-immigrant vote share (taste-based); the authors' rough split is ~40% statistical, ~60% taste-based.
+:::
+
+
+
+# Your Turn: Draw the DAG First
+
+In pairs, before I show mine (**6 minutes**):
+
+1. What is the **treatment** $D$? Be precise. What, exactly, could be "changed"?
+2. What is the **outcome** $Y$?
+3. What do the authors **adjust for**? Draw those variables and their arrows
+4. What are they **worried about but cannot measure**? Draw it dashed
+5. Which arrow, if it existed, would most damage the paper?
+
+<br>
+
+> Hint: think about *what voters knew* when they cast their ballot.
+
+::: {.notes}
+Let them struggle with question 1. In the DAG, D is the applicant's origin: it comes first in time and shapes education, job and language, which is why those are drawn as mediators. The paper's thought experiment isolates the direct arrow D -> Y: "the 'treatment' therefore consists of manipulating the reported origin that voters observe" (p. 175), i.e. change the origin printed on the leaflet while holding the rest of the leaflet fixed. That links back to Hernán and to last week's manipulability test: we cannot intervene on someone's country of birth, but we can imagine changing what the leaflet says.
+The paper contains no DAG. What follows is my reconstruction of its argument, not the authors' figure. Students' versions can legitimately differ.
+:::
+
+
+
+# Step 1: The Question
+
+```{dot}
+//| fig-width: 10
+//| fig-height: 3.4
+digraph s1 {
+  layout=neato; splines=true; outputorder=edgesfirst;
+  node [fontname="Palatino", fontsize=17, shape=ellipse, margin="0.08,0.04"];
+  edge [arrowsize=0.8, color="grey25"];
+  MT [label="Municipality,\ndecade", shape=box, pos="0.7,0.5!", style=invis];
+  D [label="Applicant's origin", fillcolor="#e8ebf6", pos="2.5,2.0!", style=filled];
+  Y [label="% voting \"No\"", fillcolor="#e8ebf6", pos="9.0,2.0!", style=filled];
+  L [label="Other leaflet info\n(education, skill,\nlanguage, integration)", shape=box, pos="5.4,0.55!", style=invis];
+  Q [label="Unobserved\napplicant traits", pos="6.05,3.45!", style=invis];
+  P [label="Private information\n(friends, gossip)", pos="8.75,3.45!", style=invis];
+  S [label="Reached the vote\n(eligible, applied)", shape=box, peripheries=2, pos="3.55,3.45!", style=invis];
+  MT -> D [style=invis];
+  MT -> L [style=invis];
+  MT -> Y [style=invis];
+  D -> L [style=invis];
+  L -> Y [style=invis];
+  Q -> L [style=invis];
+  Q -> P [style=invis];
+  P -> Y [style=invis];
+  D -> S [style=invis];
+  Q -> S [style=invis];
+  D -> Y [color="#172c83", penwidth=3];
+}
+```
+
+- Does an applicant's origin, **as voters saw it**, change how many people vote "No"?
+- The comparison: two applicants with the *same leaflet* except for origin
+
+::: {.notes}
+Stress that this is the direct effect of origin on votes, holding the rest of the leaflet fixed. It is not the total effect of being born in Turkey on getting a passport, which would include every disadvantage that runs through education, job, language, etc.
+:::
+
+
+
+# Step 2: Confounders and Mediators
+
+```{dot}
+//| fig-width: 10
+//| fig-height: 3.4
+digraph s2 {
+  layout=neato; splines=true; outputorder=edgesfirst;
+  node [fontname="Palatino", fontsize=17, shape=ellipse, margin="0.08,0.04"];
+  edge [arrowsize=0.8, color="grey25"];
+  MT [label="Municipality,\ndecade", shape=box, pos="0.7,0.5!", style=solid];
+  D [label="Applicant's origin", fillcolor="#e8ebf6", pos="2.5,2.0!", style=filled];
+  Y [label="% voting \"No\"", fillcolor="#e8ebf6", pos="9.0,2.0!", style=filled];
+  L [label="Other leaflet info\n(education, skill,\nlanguage, integration)", shape=box, pos="5.4,0.55!", style=solid];
+  Q [label="Unobserved\napplicant traits", pos="6.05,3.45!", style=invis];
+  P [label="Private information\n(friends, gossip)", pos="8.75,3.45!", style=invis];
+  S [label="Reached the vote\n(eligible, applied)", shape=box, peripheries=2, pos="3.55,3.45!", style=invis];
+  MT -> D;
+  MT -> L;
+  MT -> Y;
+  D -> L;
+  L -> Y;
+  Q -> L [style=invis];
+  Q -> P [style=invis];
+  P -> Y [style=invis];
+  D -> S [style=invis];
+  Q -> S [style=invis];
+  D -> Y [color="#172c83", penwidth=3];
+}
+```
+
+- **Municipality, decade**: who applies *and* how voters feel vary by place and time: back-door paths, blocked with fixed effects
+- **Leaflet info**: origin shapes education, job, language, so these are **mediators**. Adjusting for them is *deliberate*: the estimand is origin's effect **holding the leaflet fixed**
+
+::: {.notes}
+Key teaching point: "don't control for mediators" is a rule about the total effect. Here the authors want the direct effect, because the direct effect is what "discrimination" means: different treatment of otherwise identical files.
+Note the arrows go origin -> credentials, never the other way round: origin comes first in time.
+An alternative framing some students will draw: a latent "applicant background" node causing both origin and credentials. Either is defensible; the important thing is to say which and what estimand it implies.
+Municipality -> leaflet info: officials in each municipality wrote the integration/language assessments (footnote 30), and their style varies across municipalities.
+:::
+
+
+
+# Step 3: What We Can't See
+
+```{dot}
+//| fig-width: 10
+//| fig-height: 3.4
+digraph s3 {
+  layout=neato; splines=true; outputorder=edgesfirst;
+  node [fontname="Palatino", fontsize=17, shape=ellipse, margin="0.08,0.04"];
+  edge [arrowsize=0.8, color="grey25"];
+  MT [label="Municipality,\ndecade", shape=box, pos="0.7,0.5!", style=solid];
+  D [label="Applicant's origin", fillcolor="#e8ebf6", pos="2.5,2.0!", style=filled];
+  Y [label="% voting \"No\"", fillcolor="#e8ebf6", pos="9.0,2.0!", style=filled];
+  L [label="Other leaflet info\n(education, skill,\nlanguage, integration)", shape=box, pos="5.4,0.55!", style=solid];
+  Q [label="Unobserved\napplicant traits", pos="6.05,3.45!", style=dashed];
+  P [label="Private information\n(friends, gossip)", pos="8.75,3.45!", style=dashed];
+  S [label="Reached the vote\n(eligible, applied)", shape=box, peripheries=2, pos="3.55,3.45!", style=invis];
+  MT -> D;
+  MT -> L;
+  MT -> Y;
+  D -> L;
+  L -> Y;
+  Q -> L [style=dashed];
+  Q -> P [style=dashed];
+  P -> Y [color="#b2182b", penwidth=2.5, style=dashed];
+  D -> S [style=invis];
+  Q -> S [style=invis];
+  D -> Y [color="#172c83", penwidth=3];
+}
+```
+
+- The design's key assumption: "a typical voter has no private information about the applicants that goes beyond the information provided in the leaflets" [@hainmueller2013who, p. 164]
+- In DAG terms: the **red arrow is absent** (or too weak to matter)
+
+::: {.notes}
+This is the core of the paper's identification argument: if voters know only what is in the leaflet, and we observe the leaflet, then we observe everything that drives the decision. That is what makes the design "experiment-like", rather than origin being as-if randomly assigned.
+How the authors probe the red arrow: (1) private information should matter less in large municipalities, but the origin penalty is about the same in large (>5,000 voters) and small municipalities (Table 4: Yugoslavia 15.6 vs 13.4, Turkey 13.2 vs 13.5); (2) Rosenbaum sensitivity analysis: a hidden confounder would need to shift the odds of "treatment" roughly 9 to 11-fold to overturn the matching result (Table 5: Gamma 8.7 to 10.9).
+Authors' nuance (p. 173): gossip that is *targeted* at particular origin groups is arguably part of the origin effect, not a confounder. The worry is unobserved differences, e.g. in how well applicants mobilise friends, that happen to correlate with origin.
+:::
+
+
+
+# Step 4: Who Ends Up in the Data?
+
+```{dot}
+//| fig-width: 10
+//| fig-height: 3.4
+digraph s4 {
+  layout=neato; splines=true; outputorder=edgesfirst;
+  node [fontname="Palatino", fontsize=17, shape=ellipse, margin="0.08,0.04"];
+  edge [arrowsize=0.8, color="grey25"];
+  MT [label="Municipality,\ndecade", shape=box, pos="0.7,0.5!", style=solid];
+  D [label="Applicant's origin", fillcolor="#e8ebf6", pos="2.5,2.0!", style=filled];
+  Y [label="% voting \"No\"", fillcolor="#e8ebf6", pos="9.0,2.0!", style=filled];
+  L [label="Other leaflet info\n(education, skill,\nlanguage, integration)", shape=box, pos="5.4,0.55!", style=solid];
+  Q [label="Unobserved\napplicant traits", pos="6.05,3.45!", style=dashed];
+  P [label="Private information\n(friends, gossip)", pos="8.75,3.45!", style=dashed];
+  S [label="Reached the vote\n(eligible, applied)", shape=box, peripheries=2, pos="3.55,3.45!", style=solid];
+  MT -> D;
+  MT -> L;
+  MT -> Y;
+  D -> L;
+  L -> Y;
+  Q -> L [style=dashed];
+  Q -> P [style=dashed];
+  P -> Y [color="#b2182b", penwidth=2.5, style=dashed];
+  D -> S;
+  Q -> S [style=dashed];
+  D -> Y [color="#172c83", penwidth=3];
+}
+```
+
+- We only see applicants who **reached a vote**: the sample conditions on a **collider**
+- Authors: this does not threaten internal validity, but makes the estimate a **lower bound** on discrimination in the whole process (p. 165)
+- *Our reading, not the paper's*: the remaining non-causal paths all run through the **red arrow**, so one assumption does the work twice
+
+::: {.notes}
+Walk the paths after adjusting for {municipality, decade, leaflet info, selection}:
+- D -> leaflet -> Y: blocked (adjusted).
+- D <- municipality -> Y, D <- decade -> Y: blocked.
+- D -> selection <- unobserved traits -> private info -> Y: OPEN, because selection is a collider we condition on.
+- D -> leaflet <- unobserved traits -> private info -> Y: OPEN, same logic.
+Every remaining non-causal path runs through private info -> Y. Delete that arrow and only D -> Y remains. This is my reconstruction (d-separation on this DAG), not a claim the authors make in these terms.
+Why "lower bound": discrimination that deters people from applying, or that operates before the vote, is not captured.
+:::
+
+
+
+# Discussion: Is It a Natural Experiment?
+
+1. Origin is **not** randomly assigned. What, then, justifies "natural experiment" in the title? Is the label fair?
+2. Officials wrote the integration and language assessments that voters read. What if those assessments **themselves depend on origin**? Which way would that bias the estimate? *(Not raised in the paper's main text)*
+3. The authors call their estimate a **lower bound** (selection into applying) but say it may be an **upper bound** compared with other Swiss municipalities (pp. 166--167). How can both be true?
+4. Discrimination is much stronger in more xenophobic municipalities. Where does **effect modification** go in a DAG?
+
+::: {.notes}
+Possible points (my suggestions, to prompt, not an answer key):
+1. The "experiment" is in the information set, not the assignment: researchers observe what decision-makers observed, rather like an audit or vignette study run by history. A sceptic might say it is selection-on-observables with an unusually good covariate set; the title is arguably generous. Both views are defensible.
+2. If officials' assessments are biased against some origins, adjusting for them absorbs that part of the discrimination, so the estimate captures discrimination by voters *beyond* officials. It would understate total discrimination in the process.
+3. Lower bound vs upper bound is internal vs external validity: within these municipalities, the vote-stage estimate misses earlier discrimination; but municipalities that chose referendums might be more xenophobic than others (the authors find ballot-box municipalities look similar on observables, Table 2).
+4. DAGs encode which variables affect which, not the functional form; interactions/heterogeneity do not appear as arrows. That is a limitation worth naming.
+:::
+
+
+
+# Class Test: Practice Paper 3
+
+On Moodle: *Summative assessments* > *Information and resources for the in-class test* (also in the `week10` folder on GitHub)
+
+1. **Read** the paper and pick **one** of the three projects (5&nbsp;min)
+2. **Draft** answers to questions 1--4 on your own, in bullet points (10&nbsp;min)
+3. **Pair up** with someone who picked the same project. Find one point your partner made that you missed (7&nbsp;min)
+4. **Share**: what would a marker most want to see said about this project? (8&nbsp;min)
+
+<br>
+
+> There is no single best answer. Several different answers can all be very good.
+
+::: {.notes}
+30 minutes in total. Keep to the clock: students need practice writing under time pressure.
+Possible prompts for the plenary (my suggestions, not an answer key):
+- Project A: RQ2 asks about the *global effectiveness* of movements, which 12 interviews with leaders cannot assess; RQ3 overreaches towards general principles. Sampling on society names containing "activist" is a curious frame.
+- Project B: n = 8, uneven topic coverage across interviews; crisis type is confounded with country, which the authors partly acknowledge.
+- Project C: the one causal design; see next slide.
+:::
+
+
+
+# Debrief: Project C Through Today's Lens
+
+If anyone picked Project C (digital-wellbeing initiatives and stress):
+
+- Sketch its DAG: what is $D$, what is $Y$, how did departments come to adopt the initiative?
+- The analysis **controls for workload**. Confounder, or something the initiative itself changes?
+- RQ2 asks about **intensity of compliance**. Does the DiD design answer that question, or only RQ1?
+- What would make parallel trends plausible here? What could the weekly surveys show *before* implementation?
+
+::: {.notes}
+Possible points:
+- Adoption was not randomised, and the description does not say how departments came to adopt, so adoption may follow stress levels or managerial culture: parallel trends is the key assumption, and the weekly pre-period surveys allow a pre-trend check.
+- If the initiative reduces workload (or how workload is recorded), controlling for it is a bad control: it adjusts away part of the effect.
+- Compliance is chosen by employees; those who can comply may be less busy or less stressed to begin with. The DiD identifies the effect of department adoption (RQ1, intention-to-treat), not of compliance intensity (RQ2). Department adoption could serve as an instrument for compliance, with its own assumptions.
+- Also: self-reported stress among people who know they are in a wellbeing scheme; few departments/clusters; email activity as a proxy for participation.
+:::
+
+
+
+# If Time: Formulating Causal Questions
 
 1. Using your peers' research question:
    - Identify the causal component.
@@ -179,6 +473,7 @@ format:
 2. Develop:
    - An ideal (ethical) experiment to answer it.
    - An identification strategy for observational data.
+   - A rough DAG: what would you need to adjust for, and what would you have to assume away?
 3. Share and critique strategies as a group.
 
 
@@ -190,6 +485,8 @@ format:
   - Counterfactual reasoning.
   - Experimental ideal and its limitations.
   - Robust identification strategies in observational settings.
+- A DAG makes the identifying assumptions visible. In the Swiss case, almost everything rests on one missing arrow: voters knew (almost) only what was in the leaflet.
+- Whether to adjust for a variable depends on the **estimand**: the Swiss study adjusts for mediators on purpose.
 - **Further Reading**:
   - MY457: Causal Inference in Observational Studies.
 
@@ -205,18 +502,12 @@ format:
 
 
 
-# Practice Test v2
-
-> [https://github.com/z-dickson/MY400/tree/main/week10](https://github.com/z-dickson/MY400/tree/main/week10)
-
-
-
-# PhD Options 
+# PhD Options
 
 > [LSE Collaborative Studentship with Campaign Lab](https://www.lse.ac.uk/study-at-lse/Graduate/fees-and-funding/ESRC-Collaborative-Studentships-2026-entry/LSE-Collaborative-Studentship-with-Campaign-Lab)
 
 
-Also, jobs.ac.uk 
+Also, jobs.ac.uk
 
 
 # Next week - Week 11
@@ -233,13 +524,13 @@ Also, jobs.ac.uk
 
 We want to estimate the average treatment effect (ATE) across all units.
 
-- **Example**: 
+- **Example**:
   - What is the effect of education on earnings?
   - What is the effect of a policy on voter turnout?
 
 <br>
 
-$$E[Y_i|D_i=1] - E[Y_i|D_i=0] =$$ 
+$$E[Y_i|D_i=1] - E[Y_i|D_i=0] =$$
  $$E[Y_{1i}|D_i=1] - E[Y_{0i}|D_i=1] + $$
  $$E[Y_{0i}|D_i=1] - E[Y_{0i}|D_i=0]$$
 
