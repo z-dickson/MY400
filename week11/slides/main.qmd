@@ -5,7 +5,7 @@ author: Zach Dickson
 institute: London School of Economics
 bibliography: references.bib
 format:
-  revealjs: 
+  revealjs:
     fontsize: 1.5em
     logo: images/LSE_logo.png
     embed-resources: true
@@ -22,173 +22,213 @@ format:
 
 # Questions from the Lecture?
 
-
-# Questions about causal inference from last week? 
-
-
-
-# Today's Agenda 
-
-- Topic: **Meaning-Making in Qualitative Research**
-
-- Objectives:
-
-  - Discuss the weekly reading
-  - Discuss the Summative Assessment
-  - Discuss whatever needs clarification 
+::: {.notes}
+Is there any aspect of the Week 10 lecture on meaning making that people would like clarified or discussed? Keep this to about 5 minutes.
+:::
 
 
 
-# Weekly Reading Overview
+# Today
 
-**Susewind, R. (2021)**  
-*"Dreaming in the Shadow of History: Micro-Mobilities and Belonging in Lucknow"*
-
-Key Takeaways:
-
-- Focus on **micro-mobilities** and their role in shaping belonging.
-- Methodology: Ethnographic fieldwork and life histories.
-- Concepts: Belonging, urban mobility, and aspirations.
+1. **Questions** on the lecture (5&nbsp;min)
+2. **Readings**: Fujii (2010) and Teeger (2023) (25&nbsp;min)
+3. **Group activity**: designing a research project on meaning making (20&nbsp;min)
+4. **Summative assessment**: overview and Q&A (10&nbsp;min)
+5. **Class test**: Practice Paper 3, a different project (20&nbsp;min)
 
 
-
-# Background and Literature Review
-
-**Gaps Identified:**
-
-- Existing research emphasizes **long-distance mobility**.
-- This study highlights **short-distance, mundane mobilities**.
-
-**Contributions:**
-
-- Builds on the "mobilities paradigm" (e.g., Bissell, Urry).
-- Explores ambivalence and ambiguities of belonging.
-
-**Discussion Questions:**
-
-- What literature does the study expand on?
-- How does it challenge "gap narratives"?
+::: {.notes}
+About 85 minutes of planned activity, leaving a little slack. Readings are trimmed: if time is short, take one question per paper from each slide and leave the rest. Protect the practice test and the course evaluation.
+:::
 
 
 
+# The Readings
 
-
-# Research Design
-
-**Case Selection:**
-
-- Why Lucknow? Rich relationships and pragmatic access.
-- Does the choice justify the aims of the study?
-
-**Design Approach:**
-
-- Abductive reasoning.
-- Combines temporal, spatial, and embodied narratives.
-
-**Discussion Prompt:**
-
-- Is the case selection convincing? Why or why not?
-
-
-# Data Collection and Analysis
-
-**Methods Used:**
-
-- Walking/driving interviews.
-- Participant observation.
-- Embodied co-presence.
-
-**Data Analysis:**
-
-- Limited explicit description in the paper.
-
-**Activity:**
-
-- Propose alternative data collection strategies for a similar study.
-- How would you improve the data analysis section?
+- @fujii2010shades: *Shades of truth and lies: Interpreting testimonies of war and violence*
+  - Nine months of fieldwork in Rwanda (2004), interviewing people who lived through or took part in the genocide
+  - **Meta-data**: rumours, inventions, denials, evasions and silences are *data*, not noise
+- @teeger2023not: *(Not) Feeling the Past: Boredom as a Racialized Emotion*
+  - 18 months in two racially diverse South African high schools, grade 9 history
+  - Apartheid history was framed as **boring**; the Holocaust, taught the same year, was not
+  - Boredom muted discussion of the past's legacies: an emotional defence of the status quo
 
 
 
-# Outcomes and Contributions
-
-**Key Insights:**
-
-- Micro-mobilities matter in urban belonging.
-- Highlights the interplay of inclusion/exclusion and ambivalence.
-
-**Social Relevance:**
-
-- Resonates with Covid-19 "lockdown" experiences.
-- Implications for modern urban studies.
-
-**Discussion:**
-
-- Does this research resonate with your own experiences?
-
-
-# Group Activity
+# Fujii (2010): Interviews and Inventions
 
 <br>
 
-**Designing a Qualitative Study:**
 
-- Choose a research question from your peers 
-- Develop a research design for a qualitative study 
-  - Case selection, data collection, and analysis
-- Include risks/limitations and ethical considerations
+1. How did Fujii treat testimonies she suspected were **invented or embellished**, such as Angélique's and Sophie's? What role did **factual accuracy** have, and how might this differ from other research designs?
 
+::: {.notes}
+Q1. Two purposes. (a) Genocide is highly sensitive; repeated visits built familiarity and trust, in villages and in prisons. (b) Repetition exposed inconsistencies, shifts in framing and meta-data (rumours, denials, evasions) beyond what people intended to say. Examples: Angélique's account grew vaguer the more Fujii probed, and by the fourth interview she suspected it was invented (p. 231). Robert agreed to a second interview and then kept avoiding it (pp. 236-237).
 
-
-# In-class Test 
-
-Shall we do another practice in-class test? 
+Q2. She did not dismiss or confront. She asked why someone would alter a story. "Fact" and "fiction" may be a "false and misleading binary" (p. 234). Angélique's story was "uchronic": what should have been, not what was. It restored her dignity in a hierarchy that denied her survivor status (p. 235). Sophie's embellishments came from critique: showing she would speak against local norms (p. 235). Accuracy still mattered: the "39 wives" claim was the point at which she doubted everything (p. 234). Contrast with designs that treat interviews as reliable sources of fact: here testimony is a social act shaped by present conditions. Filtering out "unverified" accounts would skew data toward official narratives.
+:::
 
 
+
+# Fujii (2010): Rumours and Time Frames
+
+<br>
+
+2. What role did **rumours about Fujii herself** and her team play in the research?
+
+
+
+::: {.notes}
+Q3. Rumours (p. 233): that her team was linked to the impending gacaca courts, would take prisoners to Arusha (the ICTR), that her driver had approached a prisoner's child, and that she was a local woman's long-lost daughter. Rumours shaped what people would say and put informants at risk (Thérèse, p. 233). Fujii used them as openings: e.g. the "long-lost daughter" rumour as a safe way into how people categorised her, and so into ethnicity, a topic the government had made sensitive. Point: informants study the researcher; the researcher is part of the context that produces the data.
+
+Q4. Some women, asked about 1990-94, talked about violence in 1997 and denied earlier violence in their area (p. 235). Fujii read this as a claim to victimhood the RPF-led state did not recognise. Restricting questions to 1990-94 meant "I, too, was designating these women's experiences as irrelevant" (p. 236). Over-reliance on analytic categories "can lead to systematic holes in the data" (p. 236). Divisions persisted, contrary to the state's claims of unity, and seemed the product, not the producer, of the violence: a key finding (p. 236). Lesson: let categories come from the field where possible.
+:::
+
+
+
+# Teeger (2023): Emergence and Comparison
+
+<br>
+
+
+
+1. Why did Teeger choose **two similar schools** and compare two units taught in the same year? What kind of **generalisation** does her "Comparable Cases" section offer, and how does it extend theory beyond two schools?
+
+::: {.notes}
+Q1. "I did not set out to compare the teaching of the Holocaust to that of apartheid, nor did I intend to focus on boredom. The findings of this article emerged inductively during data collection and analysis" (p. 8). Benefit: room to be surprised; a grounded, original theoretical contribution (in analysis she followed the advice to "look for surprises", p. 12). Costs: no classroom observations of the Holocaust section, as these were "no longer logistically possible" by the time the comparison emerged (p. 10); fieldnotes were not oriented around boredom, so she may have missed how it was enacted (p. 31). At Glenville she asked only the head of department about the comparison; at Roxbridge, the following year, she asked all teachers. So the data on this come only from white teachers (p. 31).
+
+Q2. Purposive selection: two formerly white, desegregated, racially and socioeconomically diverse schools (Glenville and Roxbridge). Grade 9 is when students first learn about apartheid formally (p. 9). Same students and same year for both units hold much constant. "Comparable Cases" (pp. 32-33) offers analytic, not statistical, generalisation along three dimensions: audience (diverse vs. e.g. Germany, or segregated schooling in Northern Ireland and Bosnia), time (the first "born free" generation), and curriculum type (a mandated national curriculum). It extends to other forced encounters with difficult histories, e.g. workplace diversity training (p. 33), and to related emotions such as exhaustion or fatigue (p. 34).
+:::
+
+
+
+# Teeger (2023): Meaning and Positionality
+
+<br>
+
+2. Teeger treats boredom as a collective **"definition of the situation"**, not a private feeling. What **epistemological stance** underlies this, and how can a **single interview** (Zodwa's) carry analytic weight?
+
+
+
+::: {.notes}
+Q3. Interpretivist: emotions are socially produced and inter-subjective; boredom "becomes part of the definition of the situation" (p. 3). The question is what boredom does socially: it casts apartheid as distant and settled and mutes "why" questions about present inequality. "We cannot observe people's true feelings", only how they describe and perform them (p. 31). Zodwa (pp. 25-29) articulates the mechanism: classmates' boredom signals "leave the past in the past" and discourages talk. A single account can reveal how a process works; analytic weight here does not come from frequency.
+
+Q4. "I am a white woman, roughly the same age as many of their teachers" (p. 27); black students may have been reticent. She treats this as informative: if so, it underlines the link between boredom and silencing (p. 29). The absence of racial variation in her data "does not mean that it did not exist" (p. 29). Positionality is tied to the data and its limits, not a performative statement.
+:::
+
+
+
+# Group Activity: Designing a Project on Meaning Making
+
+In small groups, design an **interpretivist** research project and present it to the class. Use your own topic, or start from one of these:
+
+- **Immigration and identity in Europe**: How is "illegal immigration" framed by politicians? How do some groups of immigrants contest and redefine belonging? How is "the border" defined in public policy?
+- **Data centres**: What do data centres mean to some residents living near proposed or existing sites? What does "digital sovereignty" mean to some European policymakers? How are data centres legitimised and contested?
+- **Environmental policies and public reactions**: What does the car mean to some residents who oppose Low Traffic Neighbourhoods? How do some farmers talk about land and identity under environmental regulation? What does "fairness" mean to supporters and opponents of the same green policy?
+
+::: {.notes}
+About 12 minutes in groups, then about 8 minutes for two or three groups to present. Push groups towards "what does X mean to Y" or "how did X come to be understood as Y" questions, not causal ones.
+:::
+
+
+
+# Group Activity: Your Design
+
+| | |
+|:--|:--|
+| **Research question** | Qualitative/interpretive, centring meaning. What puzzle or tension does it explore? |
+| **Key concepts and operationalisation** | What themes and concepts are you analysing, and how will you study them empirically? |
+| **Research design and case selection** | What approach to research design? How will you select your case(s)? |
+| **Methods** | What data do you need, how will you collect it, and how will you analyse it? |
+| **Ethics and reflexivity** | How will you reflect on your role as a researcher and on those you research? What are the ethical concerns? |
+| **Challenges and risks** | What practical, ethical, safety or other difficulties do you foresee? |
+
+> Think about Fujii and Teeger: what **meta-data** might you encounter, and how might **your position** shape what people tell you?
 
 
 
 # Summative Assessment
 
 
+
 # Summative Assessment
 
-- 3,000-word Research design worth 75% of the grade
-- Word count does not include references/title/appendix, but does include tables/figures
+- 3,000-word research design, worth 70% of the grade
+- Word count does not include references, title or appendix, but does include tables and figures
 
-**Submission Deadline: Monday 19th January 2025, 4pm**
+**Submission deadline: Thursday 21 January 2027, 4pm UK time**
+
+
+
+
+
+::: {.notes}
+About 5 minutes on this and the next slide, then about 5 minutes of Q&A.
+:::
+
+
+
+
 
 
 # Summative Assessment: Research Design
 
-**Potential Sections:**
+<br>
 
-1. **Introduction:** Background, aims, and research questions (~300-500 words). 
-2. **Literature Review/Theory:** Key concepts and gaps in the literature (~500-800 words).
-3. **Research Design:** Methods, data collection, and analysis (~300-500 words).
-4. **Data Collection:** Description of the data sources and collection methods (~200-300 words).
-5. **Data Analysis:** Description of the analytical approach and tools (~200-300 words).
-6. **Outcomes, Contributions, limitations** (indicative) key findings and implications (~500 words).
-7. **Conclusion:** Summary and future research directions (~200 words).
+**Potential sections:**
+
+1. Background/literature review (~2 pages) 
+2. Research question(s) (~1 paragraph) 
+3. Research Design (~1-2 page) 
+4. Data collection strategies (~1 page)  
+5. Data analysis strategies (~1 page) 
+6. Potential impact, limitations and relevance of the study (~0.5 page) 
+
 
 
 # Questions about the Summative Assessment?
 
 
 
-# Let's fill out the course feedback form 
+# Class Test: Practice Paper 3 Again
+
+Same paper as last week, on Moodle: *Summative assessments* > *Information and resources for the in-class test* (also in the `week11` folder on GitHub)
+
+1. **Pick a different project** from the one you answered last week. Read it (3&nbsp;min)
+2. **Draft** answers to questions 1--4 on your own, in bullet points (10&nbsp;min)
+3. **Pair up** with someone who answered *this* project last week. What did they spot that you missed, and what did you spot that they missed? (7&nbsp;min)
+
+<br>
+
+> There is no single best answer. Several different answers can all be very good.
+
+::: {.notes}
+20 minutes in total. Keep to the clock: the point is practice writing under time pressure.
+If there is no partner who did the same project last week, pair with anyone who picked the same project today.
+Possible prompts (my suggestions, not an answer key), with links to today's readings:
+- Project A: RQ2 asks about the global effectiveness of movements, which 12 interviews with society leaders cannot assess; RQ3 overreaches towards general principles. Sampling on society names containing "activist" is a curious frame. "Specific examples were not detailed": what would Fujii make of vague claims?
+- Project B: n = 8, uneven topic coverage across interviews; crisis type is confounded with country, which the authors partly acknowledge. Officials reflecting on their own decisions: evasions and silences as meta-data.
+- Project C: the one causal design. Adoption not randomised, so parallel trends is the key assumption (pre-period weekly surveys allow a check); controlling for workload may be a bad control; DiD answers RQ1 (department adoption), not RQ2 (compliance intensity, which employees choose).
+:::
+
+
+
+# Course Evaluation
+
+
+Please take 5 minutes to fill in the **LSE course survey**
+
+- Go to [lse.surveys.evasysplus.co.uk](https://lse.surveys.evasysplus.co.uk)
+- Your feedback shapes how the course is taught next year
 
 
 
 # Thanks for a great term!
 
-- Office Hours: Wednesday 3-5pm
+- Office Hours: Tuesday 2-4pm
 - Email: [z.dickson@lse.ac.uk](mailto:z.dickson@lse.ac.uk)
-
-
 
 
 # References
 
 <div id="refs"></div>
-
-
